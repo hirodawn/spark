@@ -1,0 +1,23 @@
+[package]
+name = "spark"
+version = "0.1.0"
+edition = "2021"
+description = "Instantly render Markdown beautifully in your terminal"
+
+[[bin]]
+name = "spark"
+path = "src/main.rs"
+
+[dependencies]
+pulldown-cmark = "0.12"
+ratatui = "0.29"
+syntect = { version = "5", default-features = false, features = ["default-fancy"] }
+unicode-width = "0.2"
+libc = "0.2"
+clap = { version = "4", features = ["derive"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
